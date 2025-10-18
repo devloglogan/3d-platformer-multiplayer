@@ -1,0 +1,50 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://clcagbe4umpdb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vxwtt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vu6l5"]
+bg_color = Color(0.9, 0.71475, 0.31500003, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjgu6"]
+bg_color = Color(0.99607843, 0.7882353, 0.3529412, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydht1"]
+bg_color = Color(0.75, 0.59562504, 0.26250002, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjgu6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxwtt"]
+bg_color = Color(0.77254903, 0.6, 0.96862745, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 4
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_vxwtt")
+Button/styles/hover = SubResource("StyleBoxFlat_vu6l5")
+Button/styles/normal = SubResource("StyleBoxFlat_rjgu6")
+Button/styles/pressed = SubResource("StyleBoxFlat_ydht1")
+LineEdit/colors/caret_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_rjgu6")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_vxwtt")

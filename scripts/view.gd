@@ -23,6 +23,9 @@ func _ready():
 	pass
 
 func _physics_process(delta):
+	if target == null:
+		rotation.y += delta * 0.05
+		return
 	
 	# Set position and rotation to targets
 	

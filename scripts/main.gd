@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var lobby: PanelContainer = $Lobby
+@onready var address_entry: LineEdit = $Lobby/MarginContainer/VBoxContainer/AddressEntry
 
 func _ready() -> void:
 	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
@@ -9,3 +11,11 @@ func _ready() -> void:
 		$Sun.light_energy = 0.24
 		$Sun.shadow_opacity = 0.85
 		$Environment.environment.background_energy_multiplier = 0.25
+
+
+func _on_host_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_join_button_pressed() -> void:
+	pass # Replace with function body.
