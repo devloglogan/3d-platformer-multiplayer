@@ -44,6 +44,12 @@ func _on_join_button_pressed() -> void:
 func add_player(peer_id: int):
 	var player := Player.instantiate()
 	player.name = str(peer_id)
+	add_child(player)
+	connect_to_view.rpc_id(peer_id, player.get_path())
+
+
+@rpc("call_local")
+func connect_to_view(player_path: NodePath):
+	var player = get_node(player_path)
 	player.view = view
 	view.target = player
-	add_child(player)

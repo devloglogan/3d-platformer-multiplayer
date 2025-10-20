@@ -27,7 +27,12 @@ var coins = 0
 
 # Functions
 
+func _enter_tree() -> void:
+	set_multiplayer_authority(str(name).to_int())
+
+
 func _physics_process(delta):
+	if not is_multiplayer_authority(): return
 
 	# Handle functions
 

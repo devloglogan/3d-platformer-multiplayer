@@ -36,6 +36,7 @@ scale_min = 0.75
 scale_curve = SubResource("CurveTexture_f46kd")
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 2
 script = ExtResource("1_ffboj")
 
 [node name="Collider" type="CollisionShape3D" parent="."]

@@ -9,9 +9,8 @@ var exploded = false
 func _ready():
 	bottom_detector.body_entered.connect(_on_bottom_hit)
 
-func _on_bottom_hit(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		explode()
+func _on_bottom_hit(_body: Node3D) -> void:
+	explode()
 
 func explode():
 	
