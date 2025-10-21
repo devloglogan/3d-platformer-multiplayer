@@ -87,7 +87,7 @@ func handle_effects(delta):
 		var speed_factor = horizontal_velocity.length() / movement_speed / delta
 		if speed_factor > 0.05:
 			if animation.current_animation != "walk":
-				animation.play("walk", 0.1)
+				update_animation.rpc("walk")
 
 			if speed_factor > 0.3:
 				sound_footsteps.stream_paused = false
@@ -97,7 +97,7 @@ func handle_effects(delta):
 				particles_trail.emitting = true
 
 		elif animation.current_animation != "idle":
-			animation.play("idle", 0.1)
+			update_animation.rpc("idle")
 			
 		if animation.current_animation == "walk":
 			animation.speed_scale = speed_factor
@@ -105,7 +105,7 @@ func handle_effects(delta):
 			animation.speed_scale = 1.0
 			
 	elif animation.current_animation != "jump":
-		animation.play("jump", 0.1)
+		update_animation.rpc("jump")
 
 # Handle movement input
 
@@ -166,3 +166,8 @@ func collect_coin():
 	coins += 1
 
 	coin_collected.emit(coins)
+
+
+@rpc("call_local")
+func update_animation(anim_name: String) -> void:
+	animation.play(anim_name, 0.1)

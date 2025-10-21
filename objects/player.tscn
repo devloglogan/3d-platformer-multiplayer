@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dl2ed4gkybggf"]
+[gd_scene load_steps=12 format=3 uid="uid://dl2ed4gkybggf"]
 
 [ext_resource type="Script" uid="uid://br1k30d32naot" path="res://scripts/player.gd" id="1_ffboj"]
 [ext_resource type="PackedScene" uid="uid://c0e27836xgmhi" path="res://objects/character.tscn" id="2_nero3"]
@@ -35,6 +35,23 @@ gravity = Vector3(0, 0.1, 0)
 scale_min = 0.75
 scale_curve = SubResource("CurveTexture_f46kd")
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_f46kd"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("ParticlesTrail:emitting")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("SoundFootsteps:stream_paused")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("Character:scale")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 script = ExtResource("1_ffboj")
@@ -61,10 +78,13 @@ fixed_fps = 0
 process_material = SubResource("ParticleProcessMaterial_3rerk")
 draw_pass_1 = ExtResource("4_mvhqy")
 
-[node name="SoundFootsteps" type="AudioStreamPlayer" parent="."]
+[node name="SoundFootsteps" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("5_ics1s")
 volume_db = -5.0
 pitch_scale = 1.25
 autoplay = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_f46kd")
 
 [editable path="Character"]
