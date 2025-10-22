@@ -27,5 +27,9 @@ func explode():
 	$CollisionShape3D.disabled = true
 	bottom_detector.set_deferred("monitoring", false)
 	
-	await get_tree().create_timer(1).timeout
-	queue_free()
+	# Respawn after 5 seconds
+	await get_tree().create_timer(5).timeout
+	mesh.show()
+	$CollisionShape3D.disabled = false
+	bottom_detector.set_deferred("monitoring", true)
+	exploded = false

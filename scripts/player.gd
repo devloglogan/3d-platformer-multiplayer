@@ -31,6 +31,13 @@ func _enter_tree() -> void:
 	set_multiplayer_authority(str(name).to_int())
 
 
+func _ready() -> void:
+	if is_multiplayer_authority():
+		var hud = get_parent().find_child("HUD")
+		if hud:
+			coin_collected.connect(hud._on_coin_collected)
+
+
 func _physics_process(delta):
 	if not is_multiplayer_authority(): return
 

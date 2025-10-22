@@ -12,10 +12,14 @@ func _on_body_entered(body):
 		
 		Audio.play("res://sounds/coin.ogg") # Play sound
 		
-		$Mesh.queue_free() # Make invisible
+		$Mesh.hide() # Make invisible
 		$Particles.emitting = false # Stop emitting stars
-		
 		grabbed = true
+		
+		await get_tree().create_timer(5).timeout
+		$Mesh.show()
+		$Particles.emitting = true
+		grabbed = false
 
 # Rotating, animating up and down
 

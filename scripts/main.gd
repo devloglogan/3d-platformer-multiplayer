@@ -39,6 +39,7 @@ func _on_join_button_pressed() -> void:
 	lobby.hide()
 	peer.create_client(address_entry.text, DEFAULT_PORT)
 	multiplayer.multiplayer_peer = peer
+	hud.show()
 
 
 func add_player(peer_id: int):
